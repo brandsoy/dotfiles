@@ -31,6 +31,9 @@
     "anthropic_retention": false
   },
   "agent": {
+    "threads_sidebar": {
+      "position": "right"
+    },
     "sandbox_permissions": {
       "network_hosts": [
         "github.com",
@@ -43,7 +46,7 @@
       ]
     },
     "flexible": true,
-    "dock": "left",
+    "dock": "right",
     "favorite_models": [],
     "model_parameters": [],
     "commit_message_model": {
@@ -183,7 +186,7 @@
   },
   "project_panel": {
     "hide_hidden": false,
-    "dock": "right",
+    "dock": "left",
     "hide_gitignore": true,
   },
   "file_scan_exclusions": [
@@ -200,7 +203,7 @@
     "dock": "left",
   },
   "git_panel": {
-    "dock": "right",
+    "dock": "left",
     "tree_view": true,
   },
   "relative_line_numbers": "enabled",

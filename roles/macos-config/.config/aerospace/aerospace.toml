@@ -90,53 +90,38 @@ alt-shift-equal = 'resize smart +100'
 # Workspace-specific settings are grouped by name here, in Window Rules,
 # and in Monitor Configuration (TOML requires separate tables).
 
-# --- Workspace w-web ---
+# --- Workspace Work Web ---
 alt-1 = 'workspace w-web'
 alt-shift-1 = 'move-node-to-workspace w-web'
-
-# --- Workspace w-web2 ---
-alt-2 = 'workspace w-web2'
-alt-shift-2 = 'move-node-to-workspace w-web2'
-
-# --- Workspace a-web ---
+alt-2 = 'workspace w-ai'
+alt-shift-2 = 'move-node-to-workspace w-ai'
 alt-3 = 'workspace a-web'
 alt-shift-3 = 'move-node-to-workspace a-web'
 
-# --- Workspace term ---
-alt-q = 'workspace term'
-alt-shift-q = 'move-node-to-workspace term'
+# --- Workspace Personal Web ---
+alt-q = 'workspace p-web'
+alt-shift-q = 'move-node-to-workspace p-web'
+alt-w = 'workspace p-ai'
+alt-shift-w = 'move-node-to-workspace p-ai'
+alt-e = 'workspace p-soc'
+alt-shift-e = 'move-node-to-workspace p-soc'
 
-# --- Workspace code ---
-alt-w = 'workspace code'
-alt-shift-w = 'move-node-to-workspace code'
+# --- Workspace Code ---
+alt-a = 'workspace term'
+alt-shift-a = 'move-node-to-workspace term'
+alt-s = 'workspace code'
+alt-shift-s = 'move-node-to-workspace code'
+alt-d = 'workspace code2'
+alt-shift-d = 'move-node-to-workspace code2'
 
-# --- Workspace code2 ---
-alt-e = 'workspace code2'
-alt-shift-e = 'move-node-to-workspace code2'
+# --- Workspace Communications ---
+alt-z = 'workspace chat'
+alt-shift-z = 'move-node-to-workspace chat'
+alt-x = 'workspace w-mail'
+alt-shift-x = 'move-node-to-workspace w-mail'
+alt-c = 'workspace p-mail'
+alt-shift-c = 'move-node-to-workspace p-mail'
 
-# --- Workspace chat ---
-alt-a = 'workspace chat'
-alt-shift-a = 'move-node-to-workspace chat'
-
-# --- Workspace w-mail ---
-alt-s = 'workspace w-mail'
-alt-shift-s = 'move-node-to-workspace w-mail'
-
-# --- Workspace p-mail ---
-alt-d = 'workspace p-mail'
-alt-shift-d = 'move-node-to-workspace p-mail'
-
-# --- Workspace p-web ---
-alt-z = 'workspace p-web'
-alt-shift-z = 'move-node-to-workspace p-web'
-
-# --- Workspace p-ai1 ---
-alt-x = 'workspace p-ai1'
-alt-shift-x = 'move-node-to-workspace p-ai1'
-
-# --- Workspace p-ai2 ---
-alt-c = 'workspace p-ai2'
-alt-shift-c = 'move-node-to-workspace p-ai2'
 
 # --- Workspace notes ---
 alt-n = 'workspace notes'
@@ -147,13 +132,10 @@ alt-m = 'workspace media'
 alt-shift-m = 'move-node-to-workspace media'
 
 alt-tab = 'workspace-back-and-forth'
-alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
 # --- Monitor Navigation ---
 alt-leftSquareBracket = 'focus-monitor --wrap-around prev'
 alt-rightSquareBracket = 'focus-monitor --wrap-around next'
-alt-shift-leftSquareBracket = 'move-workspace-to-monitor --wrap-around prev'
-alt-shift-rightSquareBracket = 'move-workspace-to-monitor --wrap-around next'
 
 # --- Enter Sub-Modes ---
 alt-shift-semicolon = 'mode service'
@@ -188,7 +170,7 @@ esc = 'mode main'
 # Workspace assignments and floating window overrides
 # ==============================================================================
 
-# --- Workspace w-web ---
+# --- Workspace Work Web 1 ---
 [[on-window-detected]]
 if.app-id = 'org.mozilla.firefox'
 run = ['move-node-to-workspace w-web']
@@ -206,29 +188,77 @@ if.app-id = 'com.brave.Browser'
 run = ['move-node-to-workspace w-web']
 
 [[on-window-detected]]
-if.app-id = 'net.input.helium'
+if.app-id = 'net.imput.helium'
 run = ['move-node-to-workspace w-web']
 
-# --- Workspace term ---
+# --- Workspace w-ai 2 ---
+[[on-window-detected]]
+if.app-id = 'com.microsoft.m365copilot'
+run = ['move-node-to-workspace w-ai']
+
+[[on-window-detected]]
+if.app-id = 'com.openai.codex'
+run = ['move-node-to-workspace p-ai']
+
+[[on-window-detected]]
+if.app-id = 'com.openai.chat'
+run = ['move-node-to-workspace p-ai']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Siri'
+run = ['move-node-to-workspace p-ai']
+
+# Mistral vibe
+[[on-window-detected]]
+if.app-id = 'net.imput.helium.app.hpkkadlgbdkiimnjhfolkbcmpbmedpja'
+run = ['move-node-to-workspace p-ai']
+
+# ChatGPT PWA
+[[on-window-detected]]
+if.app-id = 'net.imput.helium.app.bajoipfgjmcolbcpoogiohihodiekpil'
+run = ['move-node-to-workspace p-ai']
+
+
+# --- Workspace p-soc w ---
+# X
+[[on-window-detected]]
+if.app-id = 'net.imput.helium.app.lodlkdfmihgonocnmddehnfgiljnadcf'
+run = ['move-node-to-workspace p-soc']
+
+# Mastodon
+[[on-window-detected]]
+if.app-id = 'net.imput.helium.app.ikigfogfljecogfmdkeiipdcamdbibjl'
+run = ['move-node-to-workspace p-soc']
+
+# Reddit
+[[on-window-detected]]
+if.app-id = 'net.imput.helium.app.lgnggepjiihbfdbedefdhcffnmhcahbm'
+run = ['move-node-to-workspace p-soc']
+
+# --- Workspace term a ---
 [[on-window-detected]]
 if.app-id = 'net.kovidgoyal.kitty'
+run = ['move-node-to-workspace term']
+
+[[on-window-detected]]
+if.app-id = 'com.superlogical.rex'
 run = ['move-node-to-workspace term']
 
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
 run = ['move-node-to-workspace term']
 
-# --- Workspace code ---
+# --- Workspace code s ---
 [[on-window-detected]]
 if.app-id = 'dev.zed.Zed'
 run = ['move-node-to-workspace code']
 
-# --- Workspace code2 ---
 [[on-window-detected]]
 if.app-id = 'com.microsoft.VSCode'
-run = ['move-node-to-workspace code2']
+run = ['move-node-to-workspace code']
 
-# --- Workspace chat ---
+
+# --- Workspace chat z ---
 [[on-window-detected]]
 if.app-id = 'com.microsoft.teams2'
 run = ['move-node-to-workspace chat']
@@ -243,31 +273,8 @@ run = ['move-node-to-workspace w-mail']
 if.app-id = 'com.apple.mail'
 run = ['move-node-to-workspace p-mail']
 
-# --- Workspace w-web (M365 Copilot) ---
-[[on-window-detected]]
-if.app-id = 'com.microsoft.m365copilot'
-run = ['move-node-to-workspace w-web']
 
-# --- Workspace p-ai1 ---
-[[on-window-detected]]
-if.app-id = 'com.openai.codex'
-run = ['move-node-to-workspace p-ai1']
-
-[[on-window-detected]]
-if.app-id = 'com.openai.chat'
-run = ['move-node-to-workspace p-ai1']
-
-# --- Workspace p-ai2 ---
-
-[[on-window-detected]]
-if.app-id = 'com.apple.Siri'
-run = ['move-node-to-workspace p-ai2']
-
-[[on-window-detected]]
-if.app-id = 'net.imput.helium.app.hpkkadlgbdkiimnjhfolkbcmpbmedpja'
-run = ['move-node-to-workspace p-ai2']
-
-# --- Workspace notes ---
+# --- Workspace notes n ---
 [[on-window-detected]]
 if.app-id = 'com.apple.Notes'
 run = ['move-node-to-workspace notes']
@@ -276,7 +283,7 @@ run = ['move-node-to-workspace notes']
 if.app-id = 'md.obsidian'
 run = ['move-node-to-workspace notes']
 
-# --- Workspace media ---
+# --- Workspace media m ---
 [[on-window-detected]]
 if.app-id = 'com.apple.Music'
 run = ['move-node-to-workspace media']
@@ -284,6 +291,7 @@ run = ['move-node-to-workspace media']
 [[on-window-detected]]
 if.app-id = 'com.firecore.infuse'
 run = ['move-node-to-workspace media']
+
 
 # --- Floating Windows ---
 [[on-window-detected]]
@@ -344,44 +352,27 @@ run = ['layout floating']
 # ==============================================================================
 
 [workspace-to-monitor-force-assignment]
-# --- Workspace w-web ---
+# --- Workspace Work Web ---
 w-web = ['main']
-
-# --- Workspace w-web2 ---
-w-web2 = ['main']
-
-# --- Workspace a-web ---
+w-ai = ['main']
 a-web = ['main']
 
-# --- Workspace p-web ---
+# --- Workspace Personal Web ---
 p-web = ['main']
+p-ai = ['main']
+p-soc = ['main']
 
-# --- Workspace term ---
+# --- Workspace Code ---
 term = ['main']
-
-# --- Workspace code ---
 code = ['main']
-
-# --- Workspace code2 ---
 code2 = ['main']
 
-# --- Workspace chat ---
+# --- Workspace Communications ---
 chat = ['built-in']
-
-# --- Workspace w-mail ---
 w-mail = ['built-in']
-
-# --- Workspace p-mail ---
 p-mail = ['built-in']
-
-# --- Workspace p-ai1 ---
-p-ai1 = ['main']
-
-# --- Workspace p-ai2 ---
-p-ai2 = ['main']
 
 # --- Workspace notes ---
 notes = ['main']
-
 # --- Workspace media ---
 media = ['main']

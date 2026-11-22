@@ -23,7 +23,7 @@
       "ctrl-j": "workspace::ActivatePaneDown",
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-l": "workspace::ActivatePaneRight",
-      "space space": "pane::ActivatePreviousItem",
+      "space space": "pane::AlternateFile",
       "space b n": "pane::ActivateNextItem",
       "space b p": "pane::ActivatePreviousItem",
       "space b d": "pane::CloseActiveItem",
@@ -33,15 +33,19 @@
           "close_pinned": false
         }
       ],
+      "space b e": "project_panel::Toggle",
       // Splits, saving, and quitting
       "space s v": "pane::SplitRight",
       "space s h": "pane::SplitDown",
       "space s x": "pane::CloseActiveItem",
+      "space s e": "vim::ResetPaneSizes",
       "space w w": "workspace::Save",
       "space w a": "workspace::SaveAll",
       "space q q": "zed::Quit",
       // Search and symbols
       "space f f": "file_finder::Toggle",
+      "space f p": "projects::OpenRecent",
+      "space f a": "command_palette::Toggle",
       "space f b": [
         "tab_switcher::Toggle",
         {
@@ -53,7 +57,6 @@
       "space f R": "workspace::ReopenLastPicker",
       "space f g": "pane::DeploySearch",
       "space /": "buffer_search::Deploy",
-      "space e": "project_panel::Toggle",
       "space E": "project_panel::ToggleFocus",
       "space f e": "pane::RevealInProjectPanel",
       // Language server and diagnostics
@@ -69,15 +72,76 @@
       "] d": "editor::GoToDiagnostic",
       "space l e": "diagnostics::Deploy",
       // UI and themes
+      "space r c": "zed::OpenSettingsFile",
       "space u w": "editor::ToggleSoftWrap",
       "space u t": "theme_selector::Toggle",
       "space u T": "theme::ToggleMode",
+      // Agent panels
+      "space a a": "agent::Toggle",
+      "space a t": "multi_workspace::ToggleWorkspaceSidebar",
       // Git
-      "space g g": "git_panel::ToggleFocus",
+      "space g g": "git_panel::Toggle",
       "space g b": "git::Blame",
       "space g d": "git::Diff",
       "space d v": "git::ReviewDiff",
-      "space g e": "git_panel::ToggleFocus",
+      "space d h": "git::FileHistory",
+    }
+  },
+  {
+    // Rex's prefix in editor panes. Linux uses Ctrl+S to save.
+    "context": "os == macos > (Editor && mode == full && vim_mode == normal && !menu)",
+    "bindings": {
+      "ctrl-s c": "workspace::NewFile",
+      "ctrl-s n": "pane::ActivateNextItem",
+      "ctrl-s p": "pane::ActivatePreviousItem",
+      "ctrl-s 1": [
+        "pane::ActivateItem",
+        0
+      ],
+      "ctrl-s 2": [
+        "pane::ActivateItem",
+        1
+      ],
+      "ctrl-s 3": [
+        "pane::ActivateItem",
+        2
+      ],
+      "ctrl-s 4": [
+        "pane::ActivateItem",
+        3
+      ],
+      "ctrl-s 5": [
+        "pane::ActivateItem",
+        4
+      ],
+      "ctrl-s 6": [
+        "pane::ActivateItem",
+        5
+      ],
+      "ctrl-s 7": [
+        "pane::ActivateItem",
+        6
+      ],
+      "ctrl-s 8": [
+        "pane::ActivateItem",
+        7
+      ],
+      "ctrl-s 9": [
+        "pane::ActivateItem",
+        8
+      ],
+      "ctrl-s %": "pane::SplitRight",
+      "ctrl-s \"": "pane::SplitDown",
+      "ctrl-s h": "workspace::ActivatePaneLeft",
+      "ctrl-s j": "workspace::ActivatePaneDown",
+      "ctrl-s k": "workspace::ActivatePaneUp",
+      "ctrl-s l": "workspace::ActivatePaneRight",
+      "ctrl-s shift-h": "vim::ResizePaneLeft",
+      "ctrl-s shift-j": "vim::ResizePaneDown",
+      "ctrl-s shift-k": "vim::ResizePaneUp",
+      "ctrl-s shift-l": "vim::ResizePaneRight",
+      "ctrl-s z": "workspace::ToggleZoom",
+      "ctrl-s s": "projects::OpenRecent"
     }
   },
   {
@@ -97,19 +161,41 @@
   {
     "context": "VimControl && !menu",
     "bindings": {
-      // 1. Unbind single-key 'space' so it acts as a persistent prefix
+      // Use Space as a prefix in Vim modes that would move the cursor with it.
       "space": null,
-      // 2. Add multi-key sequences under 'space'
-      "space f": "file_finder::Toggle",
       "space e": "project_panel::Toggle",
-      "space /": "pane::DeploySearch",
       "space c a": "editor::ToggleCodeActions"
+    }
+  },
+  {
+    "context": "VimControl && vim_mode != normal && !menu",
+    "bindings": {
+      "space /": "pane::DeploySearch"
     }
   },
   {
     "context": "ProjectPanel && not_editing",
     "bindings": {
-      "space e": "project_panel::Toggle"
+      "space e": "project_panel::Toggle",
+      "space b e": "project_panel::Toggle"
+    }
+  },
+  {
+    "context": "GitPanel && !CommitEditor && !GitBranchSelector && !GitRepositorySelector",
+    "bindings": {
+      "space g g": "git_panel::Toggle"
+    }
+  },
+  {
+    "context": "AgentPanel && !Editor && !Terminal",
+    "bindings": {
+      "space a a": "agent::Toggle"
+    }
+  },
+  {
+    "context": "ThreadsSidebar && not_searching && !Editor",
+    "bindings": {
+      "space a t": "multi_workspace::ToggleWorkspaceSidebar"
     }
   }
 ]

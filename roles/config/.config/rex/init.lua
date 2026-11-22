@@ -25,10 +25,10 @@ for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) d
 	rex.bind(prefix .. "shift+" .. key, "pane.resize", { direction = direction, amount = 5 })
 end
 
--- Use Rex's pickers and session history for the sesh and tmux workflows.
+-- Use Rex's session navigation and pickers for the sesh and tmux workflows.
 rex.bind(prefix .. "s", "session.switch")
 rex.bind(prefix .. "shift+s", "session.switch")
-rex.bind(prefix .. "a", "session.recent")
+rex.bind(prefix .. "a", "session.previous")
 rex.bind(prefix .. "shift+a", "pane.view_activity")
 rex.bind(prefix .. "shift+w", "pane.go_to")
 
