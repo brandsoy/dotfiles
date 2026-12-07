@@ -30,3 +30,4 @@ pnpm = "latest"
 fnox = { version = "latest", workflow = "release.yml" }
 biome = "latest"
 opentofu = "1.13.9"
+azure-functions-core-tools = "latest"

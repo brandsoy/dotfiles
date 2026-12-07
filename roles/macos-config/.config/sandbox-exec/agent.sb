@@ -92,7 +92,8 @@
   (global-name "com.apple.DiskArbitration.diskarbitrationd")
   (global-name "com.apple.analyticsd.messagetracer")
   (global-name "com.apple.system.logger")
-  (global-name "com.apple.coreservices.launchservicesd"))
+  (global-name "com.apple.coreservices.launchservicesd")
+  (global-name "com.apple.pasteboard.1"))
 (allow system-socket)
 (allow ipc-posix-shm-read-data (ipc-posix-name "apple.shm.notification_center"))
 ;; LMDB uses System V semaphores for cross-process locking on macOS.

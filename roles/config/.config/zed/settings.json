@@ -175,6 +175,7 @@
         "CODEX_PATH": "/Users/mattis/.local/bin/safe-codex"
       },
       "default_config_options": {
+        "reasoning_effort": "high",
         "model": "gpt-6.2-sol"
       }
     },
@@ -217,7 +218,7 @@
   "theme": {
     "mode": "dark",
     "light": "Dracula Light (Alucard",
-    "dark": "Ayu Dark",
+    "dark": "Tokyo Night",
   },
   "format_on_save": "on",
   "languages": {

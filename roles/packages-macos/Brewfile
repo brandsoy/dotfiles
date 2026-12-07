@@ -205,7 +205,6 @@ cask "google-chrome"
 # Chromium-based web browser
 cask "helium-browser"
 # Web browser (beta channel)
-cask "firefox@beta"
 # Web browser with Chrome and Firefox extension support
 # Keyboard customiser
 cask "karabiner-elements"
@@ -264,3 +263,7 @@ cask "copilot-cli"
 cask "microsoft-365-copilot"
 
 # Added by ./install.sh packages-sync on 2026-11-17; review and organize by hand.
+
+# Added by ./install.sh packages-sync on 2026-11-24; review and organize by hand.
+brew "openshell"
+cask "microsoft-copilot"

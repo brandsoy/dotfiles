@@ -67,7 +67,7 @@ alt-shift-l = 'move right'
 # --- Layout Modification ---
 alt-t = 'layout tiles horizontal vertical'
 alt-comma = 'layout accordion horizontal vertical'
-alt-enter = 'fullscreen'
+alt-enter = 'fullscreen --no-outer-gaps'
 alt-shift-space = 'layout floating tiling'
 alt-y = [
   'focus right',
@@ -98,30 +98,29 @@ alt-shift-2 = 'move-node-to-workspace w-ai'
 alt-3 = 'workspace a-web'
 alt-shift-3 = 'move-node-to-workspace a-web'
 
-# --- Workspace Personal Web ---
-alt-q = 'workspace p-web'
-alt-shift-q = 'move-node-to-workspace p-web'
-alt-w = 'workspace p-ai'
-alt-shift-w = 'move-node-to-workspace p-ai'
-alt-e = 'workspace p-soc'
-alt-shift-e = 'move-node-to-workspace p-soc'
+# --- Workspace Communications ---
+alt-q = 'workspace w-mail'
+alt-shift-q = 'move-node-to-workspace w-mail'
+alt-w = 'workspace chat'
+alt-shift-w = 'move-node-to-workspace chat'
+alt-e = 'workspace p-mail'
+alt-shift-e = 'move-node-to-workspace p-mail'
 
 # --- Workspace Code ---
 alt-a = 'workspace term'
 alt-shift-a = 'move-node-to-workspace term'
-alt-s = 'workspace code'
-alt-shift-s = 'move-node-to-workspace code'
-alt-d = 'workspace code2'
-alt-shift-d = 'move-node-to-workspace code2'
+alt-s = 'workspace vscode'
+alt-shift-s = 'move-node-to-workspace vscode'
+alt-d = 'workspace zed'
+alt-shift-d = 'move-node-to-workspace zed'
 
-# --- Workspace Communications ---
-alt-z = 'workspace chat'
-alt-shift-z = 'move-node-to-workspace chat'
-alt-x = 'workspace w-mail'
-alt-shift-x = 'move-node-to-workspace w-mail'
-alt-c = 'workspace p-mail'
-alt-shift-c = 'move-node-to-workspace p-mail'
-
+# --- Workspace Personal Web ---
+alt-z = 'workspace p-web'
+alt-shift-z = 'move-node-to-workspace p-web'
+alt-x = 'workspace p-ai'
+alt-shift-x = 'move-node-to-workspace p-ai'
+alt-c = 'workspace p-soc'
+alt-shift-c = 'move-node-to-workspace p-soc'
 
 # --- Workspace notes ---
 alt-n = 'workspace notes'
@@ -251,11 +250,11 @@ run = ['move-node-to-workspace term']
 # --- Workspace code s ---
 [[on-window-detected]]
 if.app-id = 'dev.zed.Zed'
-run = ['move-node-to-workspace code']
+run = ['move-node-to-workspace zed']
 
 [[on-window-detected]]
 if.app-id = 'com.microsoft.VSCode'
-run = ['move-node-to-workspace code']
+run = ['move-node-to-workspace vscode']
 
 
 # --- Workspace chat z ---
@@ -296,6 +295,10 @@ run = ['move-node-to-workspace media']
 # --- Floating Windows ---
 [[on-window-detected]]
 if.app-id = 'com.apple.finder'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.abueammar.tinycast'
 run = 'layout floating'
 
 [[on-window-detected]]
@@ -364,8 +367,8 @@ p-soc = ['main']
 
 # --- Workspace Code ---
 term = ['main']
-code = ['main']
-code2 = ['main']
+zed = ['main']
+vscode = ['main']
 
 # --- Workspace Communications ---
 chat = ['built-in']
